@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rickris Mariano | Automation Portfolio</title>
+<meta name="description" content="Workflow automation portfolio of Rickris Mariano, Solution Specialist. Nine case studies built in n8n, Zapier and Make: AI voice agents, AI screening, document search, AI video, CRM and finance integrations.">
+<meta name="author" content="Rickris Mariano">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rickris Mariano | Automation Portfolio">
+<meta property="og:description" content="Nine workflow automation case studies built in n8n, Zapier and Make.">
+<meta property="og:image" content="images/receptionist.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f4c5c'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23fff' text-anchor='middle'%3ERM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip" href="#work">Skip to case studies</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#"><span class="mark">RM</span> Rickris Mariano</a>
+    <nav class="top-nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#work">Case studies</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="about">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Solution Specialist &middot; Automation and process improvement</p>
+      <h1>I turn manual, repetitive work into automations that run on their own.</h1>
+      <p class="lead">I deliver automation projects end to end on my own: discovery, scoping, build, documentation and handover. At work I build with Power Automate, Power Apps, Power Query, SharePoint, Dataverse and Python. The nine case studies below were built in n8n, Zapier and Make during and after an AI automation course.</p>
+      <ul class="stats" aria-label="Portfolio at a glance">
+        <li><b>9</b><span>case studies</span></li>
+        <li><b>4</b><span>n8n workflows</span></li>
+        <li><b>3</b><span>Zapier zaps</span></li>
+        <li><b>2</b><span>Make scenarios</span></li>
+      </ul>
+      <p class="cta"><a class="btn" href="#work">See the case studies</a></p>
+    </div>
+    <figure class="hero-shot">
+      <a href="images/receptionist.webp" target="_blank" rel="noopener"><img src="images/receptionist.webp" alt="n8n canvas of the AI voice receptionist workflow with get, book, update and cancel flows" width="994" height="705"></a>
+      <figcaption>AI voice receptionist in n8n: get, book, update and cancel flows</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="skills" id="skills">
+  <div class="wrap">
+    <h2 class="section-title">Skills</h2>
+    <div class="skill-grid">
+      <div class="skill-card">
+        <h3>Microsoft Power Platform</h3>
+        <p>Power Automate, Power Apps (including offline apps), Power Query (M), SharePoint and Microsoft 365, Dataverse, Copilot Studio</p>
+      </div>
+      <div class="skill-card">
+        <h3>Workflow automation</h3>
+        <p>n8n, Zapier, Make, webhooks and REST APIs, JWT and OAuth service accounts, error paths and retries</p>
+      </div>
+      <div class="skill-card">
+        <h3>AI in workflows</h3>
+        <p>LLM agents via OpenRouter and Gemini, structured output parsing, RAG with vector stores (Supabase), voice agents (Vapi), AI video (Veo on Vertex AI)</p>
+      </div>
+      <div class="skill-card">
+        <h3>Data and scripting</h3>
+        <p>Python, JavaScript in workflow code steps, SQL, Google Sheets and Airtable as lightweight databases</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="case-nav" aria-label="Case studies">
+  <div class="wrap case-nav-row">
+    <a href="#receptionist">AI voice receptionist</a>
+    <a href="#hr">Job application screening</a>
+    <a href="#rag">Handbook chat assistant</a>
+    <a href="#asmr">AI video auto-poster</a>
+    <a href="#crm">CRM lead follow-up</a>
+    <a href="#webhook">Request triage</a>
+    <a href="#content">Audio to posts</a>
+    <a href="#filer">Attachment auto-filer</a>
+    <a href="#xero">Xero report</a>
+  </div>
+</nav>
+
+<main id="work">
+
+<article class="case" id="receptionist">
+  <div class="wrap case-grid">
+    <div class="case-text">
+      <p class="platform">n8n + Vapi</p>
+      <h2>AI voice receptionist</h2>
+      <p class="origin">Built by following a video tutorial, with the slot finder adapted from the tutorial's Chicago time zone to Manila business hours.</p>
+      <ul class="tools"><li>n8n</li><li>Vapi</li><li>Google Calendar</li><li>Airtable</li><li>JavaScript</li></ul>
+      <h3>Problem</h3>
+      <p>Booking, moving and cancelling appointments by phone takes a person's time, and callers outside office hours get no answer.</p>
+      <h3>How it works</h3>
+      <ol>
+        <li>A Vapi voice assistant named Claudia talks to the caller and calls four n8n webhooks as tools: get slots, book, update and cancel.</li>
+        <li>Get slots checks Google Calendar for the time the caller asked for. If it is taken, a JavaScript step reads the next 7 days of events and returns free 30-minute slots between 9 AM and 6 PM Manila time.</li>
+        <li>Book checks that a name and a valid email were given, creates the Calendar event, and answers Vapi with a success message or a plain error such as "This time slot is no longer available." Confirmed bookings are logged in Airtable.</li>
+        <li>Update and cancel look up the original booking in Airtable, change or delete the Calendar event (attendees are notified), and update the Airtable record.</li>
+        <li>Every branch has an error path that tells the assistant which detail is missing, so it can ask the caller again.</li>
+      </ol>
+      <h3>Result</h3>
+      <p>One workflow covers the whole booking lifecycle with a separate, testable endpoint for each action.</p>
+      <h3>Next improvement</h3>
+      <p>Move the booking step from the tutorial's America/Chicago setting to Manila time, so it matches the slot finder.</p>
+    </div>
+    <figure class="shot dark">
+      <a href="images/receptionist.webp" target="_blank" rel="noopener"><img src="images/receptionist.webp" alt="n8n canvas with five webhook flows: get slots, call results, book, update and cancel" loading="lazy" width="994" height="705"></a>
+    </figure>
+  </div>
+</article>
+
+<article class="case" id="hr">
+  <div class="wrap">
+    <div class="case-text wide">
+      <p class="platform">n8n</p>
+      <h2>Job application screening pipeline</h2>
+      <p class="origin">Practice project from an AI automation course.</p>
+      <ul class="tools"><li>n8n</li><li>n8n Forms</li><li>Google Drive</li><li>Airtable</li><li>LLM via OpenRouter</li><li>Gmail</li><li>Google Calendar</li></ul>
+      <h3>Problem</h3>
+      <p>Reading every CV, writing follow-up questions and booking first calls is slow and repetitive for a recruiter.</p>
+      <h3>How it works</h3>
+      <ol>
+        <li>A candidate applies through an n8n form for a Power Platform developer role and uploads a CV.</li>
+        <li>The CV is saved to Google Drive and an applicant record is created in Airtable.</li>
+        <li>The PDF text is extracted and an AI agent compares it with the job description stored in Airtable. It returns a score from 0 to 1 and a reason in under 20 words, using a structured output parser.</li>
+        <li>A score above 0.5 marks the applicant as a potential hire. Anyone else is marked rejected.</li>
+        <li>For potential hires, the model writes five tailored questions, shown to the candidate as a follow-up form. The answers are saved to Airtable.</li>
+        <li>An agent writes a personal email that mentions strengths from the CV and answers, sent through Gmail. Another agent books a 30-minute call the next day between 8 AM and 5 PM in Google Calendar.</li>
+        <li>A last agent prepares phone screening questions for the interviewer and saves them to the record.</li>
+      </ol>
+      <h3>Result</h3>
+      <p>An application goes from form submission to a scored record, a booked call and an interviewer's question list with no manual step.</p>
+      <h3>Next improvement</h3>
+      <p>Give the booking agent a calendar lookup, so it checks for clashes before it books the call.</p>
+    </div>
+    <figure class="shot dark full">
+      <a href="images/hr.webp" target="_blank" rel="noopener"><img src="images/hr.webp" alt="n8n canvas of the full screening pipeline, from the application form through scoring, follow-up questions, email and call booking" loading="lazy" width="1640" height="240"></a>
+      <figcaption>The full pipeline, left to right: form, CV storage and scoring, follow-up questions, then email, call booking and interviewer questions. Click to open full size.</figcaption>
+    </figure>
+  </div>
+</article>
+
+<article class="case" id="rag">
+  <div class="wrap case-grid">
+    <div class="case-text">
+      <p class="platform">n8n</p>
+      <h2>Employee handbook chat assistant</h2>
+      <p class="origin">Practice project from an AI automation course (a basic RAG agent).</p>
+      <ul class="tools"><li>n8n</li><li>Google Drive</li><li>Supabase vector store</li><li>Gemini embeddings</li><li>LLM via OpenRouter</li></ul>
+      <h3>Problem</h3>
+      <p>Staff ask the same policy questions again and again, and the answers are buried in documents.</p>
+      <h3>How it works</h3>
+      <ol>
+        <li>n8n checks a Google Drive "Knowledge base" folder every minute.</li>
+        <li>A new file is downloaded, split into chunks, embedded with Gemini embeddings and stored in a Supabase vector table, tagged with its Drive file ID.</li>
+        <li>When a file changes, its old rows are deleted by file ID and the new version is embedded again, so answers never come from an outdated copy.</li>
+        <li>Moving a file to an Archive folder deletes its rows, which keeps the index in step with the folder.</li>
+        <li>A chat window sends questions to an AI agent that searches the vector store as a tool before it answers.</li>
+      </ol>
+      <h3>Result</h3>
+      <p>The workflow is published in n8n. Keeping the index in sync on add, change and archive is the part most basic RAG demos leave out.</p>
+      <h3>Example exchange</h3>
+      <p class="note">Illustrative, written to show the kind of answer it gives; not a logged run.</p>
+      <div class="qa">
+        <p><b>Q:</b> Can I carry unused leave over to next year?</p>
+        <p><b>A:</b> According to the Employee Handbook (Leave policy section), up to 5 unused vacation leave days can be carried over and must be used by March 31 of the following year. Unused sick leave does not carry over.</p>
+        <p><b>Q:</b> Who approves my overtime?</p>
+        <p><b>A:</b> The handbook says overtime must be approved in advance by your direct supervisor, and filed in the timekeeping system before the end of the pay period.</p>
+      </div>
+    </div>
+    <figure class="shot dark">
+      <a href="images/rag.webp" target="_blank" rel="noopener"><img src="images/rag.webp" alt="n8n canvas with a chat AI agent, Supabase vector store and three Google Drive triggers" loading="lazy" width="870" height="780"></a>
+    </figure>
+  </div>
+</article>
+
+<article class="case" id="asmr">
+  <div class="wrap">
+    <div class="case-text wide">
+      <p class="platform">n8n + Google Vertex AI</p>
+      <h2>AI ASMR video generator and auto-poster</h2>
+      <p class="origin">Own n8n build, made after finishing the course.</p>
+      <ul class="tools"><li>n8n</li><li>LLM via OpenRouter</li><li>Google Vertex AI (Veo 3.1)</li><li>Google service account (JWT)</li><li>YouTube</li><li>Facebook Graph API</li></ul>
+      <h3>Problem</h3>
+      <p>Short-form video channels need a steady flow of new clips, and writing, generating, titling and uploading each one by hand takes time every day.</p>
+      <h3>How it works</h3>
+      <ol>
+        <li>A schedule trigger starts each run.</li>
+        <li>An LLM chain on OpenRouter (a free NVIDIA Nemotron model) picks one fruit from a list of 28 and writes a detailed prompt for a hyper-realistic macro clip of that fruit, made of transparent jelly glass, being sliced twice, with ASMR cutting sounds and no music, talking or text. A structured output parser returns the prompt, a video title and a social caption with hashtags as JSON.</li>
+        <li>n8n signs a JWT for a Google Cloud service account and exchanges it for an access token, so Vertex AI can be called with plain HTTP requests.</li>
+        <li>Veo 3.1 on Vertex AI is asked for an 8-second vertical 9:16 clip with generated audio, with a negative prompt that rules out captions, overlays and phone UI.</li>
+        <li>After a wait, the workflow polls the long-running job and loops back to wait again until Veo reports the video is done.</li>
+        <li>If Veo's safety filter blocked the clip or the job returned an error, the run goes back to step 2 and tries a new prompt.</li>
+        <li>The finished video is decoded from base64 into a file, uploaded to YouTube as a public video with the AI title and caption, and posted to Facebook through the Graph API video endpoint with the same caption.</li>
+      </ol>
+      <h3>Result</h3>
+      <p>One scheduled run goes from idea to a public YouTube video and a Facebook post with no manual step. The screenshot shows a full test run: every node finished and the video was ready on the third check.</p>
+      <p class="mt">Sample output: <a href="https://www.youtube.com/shorts/9QYVytI4Kxs" target="_blank" rel="noopener">a Short it posted on YouTube</a>.</p>
+      <h3>Next improvement</h3>
+      <p>Cap the retries on the safety-block and error paths. Veo bills per second of video, so a run of blocked prompts should stop after a few tries instead of looping.</p>
+    </div>
+    <figure class="shot dark full">
+      <a href="images/asmr.webp" target="_blank" rel="noopener"><img src="images/asmr.webp" alt="n8n canvas: schedule trigger, prompt generator, JWT and token steps, Veo generate and poll loop, filter and error checks, then convert to file, Facebook and YouTube upload" loading="lazy" width="1830" height="330"></a>
+      <figcaption>Test run in n8n: every node finished, with three polls before the video was ready. Click to open full size.</figcaption>
+    </figure>
+  </div>
+</article>
+
+<article class="case" id="crm">
+  <div class="wrap case-grid">
+    <div class="case-text">
+      <p class="platform">Zapier</p>
+      <h2>CRM lead follow-up by deal stage</h2>
+      <p class="origin">Practice project from an AI automation course.</p>
+      <ul class="tools"><li>Zapier</li><li>Asana</li><li>Gmail</li><li>Google Drive</li><li>AI by Zapier</li></ul>
+      <h3>Problem</h3>
+      <p>Leads go cold when nobody remembers to follow up, and every stage change means the same manual emails and folders.</p>
+      <h3>How it works</h3>
+      <ol>
+        <li>Asana is the CRM. When a lead's task is updated, the Zap splits into five paths by stage.</li>
+        <li>Ready to start: creates a Google Drive folder for the lead and a follow-on Asana task for social media content.</li>
+        <li>No response and Quoted: sends a follow-up email, waits about 3 days, checks Gmail for a reply, and sends a second follow-up only if none came in.</li>
+        <li>Approved: AI writes a personal email and a congratulations email goes out.</li>
+        <li>Paid and closed: an AI step and a closing email.</li>
+      </ol>
+      <h3>Result</h3>
+      <p>Each stage change in Asana triggers the right next action, and second follow-ups stop automatically when the lead has replied.</p>
+    </div>
+    <figure class="shot">
+      <a href="images/crm.webp" target="_blank" rel="noopener"><img src="images/crm.webp" alt="Zapier flow split into five paths: ready to start, no response, quoted, approved, paid and closed" loading="lazy" width="1017" height="700"></a>
+    </figure>
+  </div>
+</article>
+
+<article class="case" id="webhook">
+  <div class="wrap case-grid">
+    <div class="case-text">
+      <p class="platform">Zapier</p>
+      <h2>Request triage with Slack alerts</h2>
+      <p class="origin">Practice project from an AI automation course.</p>
+      <ul class="tools"><li>Zapier Webhooks</li><li>Formatter</li><li>Google Sheets</li><li>Slack</li><li>AI by Zapier</li><li>Gmail</li></ul>
+      <h3>Problem</h3>
+      <p>Incoming requests all look the same, so urgent ones wait in line with everything else.</p>
+      <h3>How it works</h3>
+      <ol>
+        <li>A webhook receives the request and Formatter cleans up the text.</li>
+        <li>A GET request pulls more details about it.</li>
+        <li>High priority: the request is logged in Google Sheets, the team gets a Slack alert, AI drafts a reply and Gmail sends it to the client.</li>
+        <li>Low priority: the team gets an email notification instead.</li>
+      </ol>
+      <h3>Result</h3>
+      <p>Urgent requests reach the team in Slack and the client gets a reply right away; routine ones wait in email.</p>
+    </div>
+    <figure class="shot narrow">
+      <a href="images/webhook.webp" target="_blank" rel="noopener"><img src="images/webhook.webp" alt="Zapier flow: catch hook, format text, GET request, then a high priority path to Sheets, Slack, AI draft and Gmail, and a low priority path to an email notification" loading="lazy" width="1000" height="1600"></a>
+    </figure>
+  </div>
+</article>
+
+<article class="case" id="content">
+  <div class="wrap case-grid">
+    <div class="case-text">
+      <p class="platform">Zapier, draft</p>
+      <h2>Audio to blog and Facebook posts</h2>
+      <p class="origin">Draft from an AI automation course.</p>
+      <ul class="tools"><li>Zapier</li><li>Google Drive</li><li>JustTranscribe</li><li>AI by Zapier</li><li>Looping by Zapier</li><li>Facebook Pages</li></ul>
+      <h3>Problem</h3>
+      <p>Turning a recorded talk into written posts by hand takes hours.</p>
+      <h3>How it works</h3>
+      <ol>
+        <li>Every 15 minutes Zapier checks a Google Drive folder for a new file, and a filter lets only the right files through.</li>
+        <li>JustTranscribe turns the MP3 into text.</li>
+        <li>AI by Zapier writes tailored blog posts from the transcript.</li>
+        <li>A loop takes each post in turn and two paths publish it as a Facebook Page post.</li>
+      </ol>
+      <h3>Result</h3>
+      <p>One upload becomes several ready posts. This one is still a draft: two steps show warnings in the screenshot.</p>
+    </div>
+    <figure class="shot narrow">
+      <a href="images/content.webp" target="_blank" rel="noopener"><img src="images/content.webp" alt="Zapier flow: new Drive file, filter, transcribe MP3, AI blog posts, loop, then two Facebook Page post paths" loading="lazy" width="1000" height="1225"></a>
+    </figure>
+  </div>
+</article>
+
+<article class="case" id="filer">
+  <div class="wrap">
+    <div class="case-text wide">
+      <p class="platform">Make + Gemini</p>
+      <h2>Email attachment auto-filer</h2>
+      <p class="origin">Practice project from an AI automation course. Written from the exported blueprint.</p>
+      <ul class="tools"><li>Make</li><li>Gmail</li><li>Gemini</li><li>Google Drive</li><li>Google Sheets</li></ul>
+      <h3>Problem</h3>
+      <p>Attachments pile up in the inbox with names like scan001.pdf, so nobody can find them later.</p>
+      <h3>How it works</h3>
+      <ol>
+        <li>Make watches Gmail and continues only for emails with attachments.</li>
+        <li>Each attachment is listed and Office documents are skipped.</li>
+        <li>Gemini reads the file and suggests a short, descriptive file name that keeps the original extension.</li>
+        <li>The file is uploaded to Google Drive under the new name and logged in a Google Sheet with the time, old name, new name, type and link.</li>
+        <li>The sender gets an email that confirms the files were saved.</li>
+      </ol>
+      <h3>Result</h3>
+      <p>Attachments are filed and named by what they contain, with a searchable log.</p>
+      <p class="note mt">Illustrative example, not from a logged run: an attachment named <b>scan001.pdf</b> that holds a supplier invoice is saved as <b>Invoice_ABC_Supplies_Nov2026.pdf</b>, and <b>IMG_4821.jpg</b> of a signed delivery receipt becomes <b>Delivery_Receipt_Signed_2026-11-18.jpg</b>.</p>
+    </div>
+  </div>
+</article>
+
+<article class="case" id="xero">
+  <div class="wrap">
+    <div class="case-text wide">
+      <p class="platform">Make</p>
+      <h2>Xero bank transactions report on task completion</h2>
+      <p class="origin">Practice project from an AI automation course. Written from the exported blueprint.</p>
+      <ul class="tools"><li>Make</li><li>Asana</li><li>Xero API</li><li>Google Sheets</li></ul>
+      <h3>Problem</h3>
+      <p>Finance has to pull a fresh transaction list by hand whenever a piece of work is closed out.</p>
+      <h3>How it works</h3>
+      <ol>
+        <li>When an Asana task is marked complete, Make calls the Xero API for bank transactions.</li>
+        <li>Each transaction is written as a row in a Google Sheet (account, contact, date, status, amounts and more).</li>
+        <li>After a 60-second wait, the sheet is read back, joined into CSV text and attached to the completed Asana task as Record.csv.</li>
+        <li>The sheet is cleared so the next run starts clean.</li>
+      </ol>
+      <h3>Result</h3>
+      <p>Closing a task leaves a current transaction report attached to it. Tested against a Xero demo company.</p>
+    </div>
+  </div>
+</article>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Rickris Mariano</b>, Solution Specialist. Metro Manila, Philippines. Open to remote work.</p>
+    <p class="muted">Screenshots are from my own n8n and Zapier workspaces. The two Make cases are written from exported blueprints.</p>
+    <p class="muted"><a href="#about">Back to top</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
