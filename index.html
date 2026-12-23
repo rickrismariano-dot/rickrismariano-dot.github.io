@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rickris Mariano | Automation Portfolio</title>
-<meta name="description" content="Workflow automation portfolio of Rickris Mariano, Solution Specialist. Twelve case studies built in n8n, Zapier and Make: AI voice agents, AI screening, document search, AI video, CRM and finance integrations.">
+<meta name="description" content="Workflow automation portfolio of Rickris Mariano, Solution Specialist. 23 case studies built in n8n, Zapier and Make: AI voice agents, AI screening, document search, AI video, CRM and finance integrations.">
 <meta name="author" content="Rickris Mariano">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rickris Mariano | Automation Portfolio">
-<meta property="og:description" content="Twelve workflow automation case studies built in n8n, Zapier and Make.">
+<meta property="og:description" content="23 workflow automation case studies built in n8n, Zapier and Make.">
 <meta property="og:image" content="images/receptionist.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f4c5c'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23fff' text-anchor='middle'%3ERM%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -24,6 +24,7 @@
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#work">Case studies</a>
+      <a href="#more">More builds</a>
     </nav>
   </div>
 </header>
@@ -33,10 +34,10 @@
     <div>
       <p class="eyebrow">Solution Specialist &middot; Automation and process improvement</p>
       <h1>I turn manual, repetitive work into automations that run on their own.</h1>
-      <p class="lead">I deliver automation projects end to end on my own: discovery, scoping, build, documentation and handover. At work I build with Power Automate, Power Apps, Power Query, SharePoint, Dataverse and Python. The twelve case studies below were built in n8n, Zapier and Make, during and after an AI automation course.</p>
+      <p class="lead">I deliver automation projects end to end on my own: discovery, scoping, build, documentation and handover. At work I build with Power Automate, Power Apps, Power Query, SharePoint, Dataverse and Python. The 23 case studies below were built in n8n, Zapier and Make, during and after an AI automation course.</p>
       <ul class="stats" aria-label="Portfolio at a glance">
-        <li><b>12</b><span>case studies</span></li>
-        <li><b>7</b><span>n8n workflows</span></li>
+        <li><b>23</b><span>case studies</span></li>
+        <li><b>18</b><span>n8n workflows</span></li>
         <li><b>3</b><span>Zapier zaps</span></li>
         <li><b>2</b><span>Make scenarios</span></li>
       </ul>
@@ -87,6 +88,7 @@
     <a href="#content">Audio to posts</a>
     <a href="#filer">Attachment auto-filer</a>
     <a href="#xero">Xero report</a>
+    <a href="#more">More n8n builds (11)</a>
   </div>
 </nav>
 
@@ -423,6 +425,114 @@
 </article>
 
 </main>
+
+<section class="more" id="more">
+  <div class="wrap">
+    <h2 class="section-title">More n8n builds</h2>
+    <p class="lead small">Eleven more workflows built in my n8n Cloud workspace in December 2026. Each one was tested with sample data by running the same code outside n8n; they are not running live yet. Sample data is made up. Click a diagram to open it full size.</p>
+    <div class="mini-grid">
+      <article class="mini" id="website-uptime-monitor">
+        <p class="platform">n8n &middot; Monitoring &middot; Every 6 hours</p>
+        <h3>Website uptime monitor</h3>
+        <p><b>Problem:</b> Small sites go down quietly and nobody notices until a client says so.</p>
+        <p><b>What I built:</b> Every 6 hours a Code node requests each site, times the response and labels it OK, Slow (over 3 seconds) or Down, then appends a row per site to a Google Sheet. The site list is one array, so adding a client site is one line.</p>
+        <p><b>Test result:</b> In the test run the portfolio site and the n8n status page answered 200 and were marked OK, and a simulated 404 on the jeepney map was marked Down.</p>
+        <ul class="tools"><li>Code node with this.helpers.httpRequest and response timing</li><li>Error handling that still logs a row when a site doesn't answer</li><li>Google Sheets as a simple monitoring log</li></ul>
+        <a class="mini-shot" href="images/b2-website-uptime-monitor.png" target="_blank" rel="noopener"><img src="images/b2-website-uptime-monitor.png" alt="Diagram of the Website uptime monitor n8n workflow with a sample run on test data" loading="lazy" width="1600" height="692"></a>
+      </article>
+      <article class="mini" id="philippine-peso-exchange-rate-tracker">
+        <p class="platform">n8n &middot; Finance data &middot; Every day 8 AM</p>
+        <h3>Philippine peso exchange rate tracker</h3>
+        <p><b>Problem:</b> Teams that pay foreign suppliers or bill in USD check the peso rate by hand every morning.</p>
+        <p><b>What I built:</b> Each morning it reads the rates already logged, calls the Frankfurter API (ECB reference rates, no key), turns them into pesos per USD, EUR, JPY and SGD, compares USD with the last logged day and flags any move of 0.5% or more. It skips a day that's already logged, so weekends don't create duplicate rows.</p>
+        <p><b>Test result:</b> With test rates the run logged USD at ₱58.89, EUR ₱61.65, JPY ₱0.38 and SGD ₱43.84, a 0.47% change from the last logged day, just under the alert line.</p>
+        <ul class="tools"><li>Calling a public REST API with query parameters</li><li>Comparing today's value with the last stored row</li><li>Duplicate protection on scheduled runs</li></ul>
+        <a class="mini-shot" href="images/b2-philippine-peso-exchange-rate-tracker.png" target="_blank" rel="noopener"><img src="images/b2-philippine-peso-exchange-rate-tracker.png" alt="Diagram of the Philippine peso exchange rate tracker n8n workflow with a sample run on test data" loading="lazy" width="1600" height="612"></a>
+      </article>
+      <article class="mini" id="philippine-earthquake-log">
+        <p class="platform">n8n &middot; Public data monitoring &middot; Every 6 hours</p>
+        <h3>Philippine earthquake log</h3>
+        <p><b>Problem:</b> Facilities and security teams want a quick record of quakes near their sites without watching news feeds.</p>
+        <p><b>What I built:</b> Every 6 hours it asks the USGS earthquake API for magnitude 4+ quakes inside a box around the Philippines from the last 7 days, skips ones already in the sheet, converts the time to Manila time, labels each Light, Moderate or Strong and logs place, depth and the USGS link.</p>
+        <p><b>Test result:</b> In the test run 3 quakes came back, 1 was already logged, and 2 new ones were added: a magnitude 5.3 off Hinatuan (Moderate) and a 4.6 near Calatagan (Light).</p>
+        <ul class="tools"><li>Geo-filtered API query built with expressions</li><li>De-duplication by event ID against the sheet</li><li>Time zone conversion with Luxon</li></ul>
+        <a class="mini-shot" href="images/b2-philippine-earthquake-log.png" target="_blank" rel="noopener"><img src="images/b2-philippine-earthquake-log.png" alt="Diagram of the Philippine earthquake log n8n workflow with a sample run on test data" loading="lazy" width="1600" height="652"></a>
+      </article>
+      <article class="mini" id="philippine-holiday-planner">
+        <p class="platform">n8n &middot; HR and planning &middot; Every Monday 7 AM</p>
+        <h3>Philippine holiday planner</h3>
+        <p><b>Problem:</b> HR and team leads plan leave and deadlines around holidays and keep asking which ones make a long weekend.</p>
+        <p><b>What I built:</b> Every Monday it pulls the next 12 months of Philippine public holidays from the Nager.Date API, adds the weekday, days away and a long-weekend hint (for example, a Thursday holiday is 4 days off with 1 leave), and updates the sheet by date so the countdown stays current without duplicates.</p>
+        <p><b>Test result:</b> With test data the run listed Rizal Day 7 days away, New Year's Day on a Friday as a 3-day weekend, and EDSA Anniversary and Maundy Thursday as 4-day breaks with 1 leave.</p>
+        <ul class="tools"><li>Append-or-update (upsert) into Google Sheets keyed on date</li><li>Date math with Luxon</li><li>Turning raw data into a planning hint</li></ul>
+        <a class="mini-shot" href="images/b2-philippine-holiday-planner.png" target="_blank" rel="noopener"><img src="images/b2-philippine-holiday-planner.png" alt="Diagram of the Philippine holiday planner n8n workflow with a sample run on test data" loading="lazy" width="1600" height="732"></a>
+      </article>
+      <article class="mini" id="tech-news-digest">
+        <p class="platform">n8n &middot; Research automation &middot; Every day 8 AM</p>
+        <h3>Tech news digest</h3>
+        <p><b>Problem:</b> Keeping up with automation news across several topics takes time every morning.</p>
+        <p><b>What I built:</b> Each morning it runs one Hacker News search per topic (automation, n8n, Power Automate, AI agents) through the Algolia API, merges the results, drops duplicates and stories under 10 points, and saves the top 15 with links. The topic list is one array.</p>
+        <p><b>Test result:</b> In the test run 4 topic searches returned 6 stories, the duplicate and the low-point story were dropped, and 3 were saved, sorted by points.</p>
+        <ul class="tools"><li>Looping one HTTP request over many items</li><li>Merging and ranking results in code</li><li>Filtering noise before it reaches the sheet</li></ul>
+        <a class="mini-shot" href="images/b2-tech-news-digest.png" target="_blank" rel="noopener"><img src="images/b2-tech-news-digest.png" alt="Diagram of the Tech news digest n8n workflow with a sample run on test data" loading="lazy" width="1600" height="692"></a>
+      </article>
+      <article class="mini" id="software-release-tracker">
+        <p class="platform">n8n &middot; IT operations &middot; Every day 9 AM</p>
+        <h3>Software release tracker</h3>
+        <p><b>Problem:</b> IT support needs to know when the tools they look after ship a new version, without following every project.</p>
+        <p><b>What I built:</b> Each morning it reads the GitHub release feeds (RSS, no API key or rate limit) for n8n, PowerToys and Node.js, keeps the 3 newest releases per product that aren't logged yet, and logs version, date and link.</p>
+        <p><b>Test result:</b> In the test run 4 releases came in, 1 was already logged, and 3 new ones were saved, one per product.</p>
+        <ul class="tools"><li>RSS Feed Read node over a list of feeds</li><li>Grouping and de-duplication by a release key</li><li>A patch-awareness log for IT support</li></ul>
+        <a class="mini-shot" href="images/b2-software-release-tracker.png" target="_blank" rel="noopener"><img src="images/b2-software-release-tracker.png" alt="Diagram of the Software release tracker n8n workflow with a sample run on test data" loading="lazy" width="1600" height="692"></a>
+      </article>
+      <article class="mini" id="leave-request-checker">
+        <p class="platform">n8n &middot; HR process automation &middot; Form</p>
+        <h3>Leave request checker</h3>
+        <p><b>Problem:</b> Leave requests arrive by chat or email, and someone counts working days by hand and checks holidays every time.</p>
+        <p><b>What I built:</b> Staff submit an n8n form. The flow pulls that year's Philippine public holidays, counts working days without weekends or holidays, names the holidays skipped and sets a status: auto-approved for up to 2 days, manager approval for longer leave or vacation with under 3 days' notice, rejected for bad dates. Every request is logged to the leave tracker sheet.</p>
+        <p><b>Test result:</b> In the test run a Dec 24 to 31 vacation counted only 2 working days after 4 holidays were skipped and went to manager approval for short notice, a 2-day sick leave was auto-approved, and a 5-day vacation went to manager approval.</p>
+        <ul class="tools"><li>n8n Form Trigger with date and dropdown fields</li><li>Business-day counting that skips weekends and holidays</li><li>Approval rules written as clear status messages</li></ul>
+        <a class="mini-shot" href="images/b2-leave-request-checker.png" target="_blank" rel="noopener"><img src="images/b2-leave-request-checker.png" alt="Diagram of the Leave request checker n8n workflow with a sample run on test data" loading="lazy" width="1600" height="692"></a>
+      </article>
+      <article class="mini" id="expense-claim-policy-check">
+        <p class="platform">n8n &middot; Finance process automation &middot; Form</p>
+        <h3>Expense claim policy check</h3>
+        <p><b>Problem:</b> Finance staff check every claim against the policy by hand: limits, receipts, and late filing.</p>
+        <p><b>What I built:</b> Staff file a claim on an n8n form. Each claim is checked against category limits (for example Meals ₱500, Transport ₱1,500), a 30-day filing window, future dates and the receipt rule for claims over ₱300, then logged with a status and the reason: auto-approved, approved for finance review, on hold or rejected.</p>
+        <p><b>Test result:</b> In the test run 4 claims gave 4 different results: a ₱420 meal was auto-approved, a ₱1,850 transport claim was rejected for going over its limit, ₱950 of supplies with no receipt went on hold, and a ₱6,500 course was approved for finance review.</p>
+        <ul class="tools"><li>Policy rules as readable code</li><li>Clear reasons on every rejected or held claim</li><li>Form to sheet audit trail</li></ul>
+        <a class="mini-shot" href="images/b2-expense-claim-policy-check.png" target="_blank" rel="noopener"><img src="images/b2-expense-claim-policy-check.png" alt="Diagram of the Expense claim policy check n8n workflow with a sample run on test data" loading="lazy" width="1600" height="732"></a>
+      </article>
+      <article class="mini" id="customer-feedback-triage">
+        <p class="platform">n8n &middot; Customer experience &middot; Form</p>
+        <h3>Customer feedback triage</h3>
+        <p><b>Problem:</b> Survey answers pile up in a sheet and unhappy customers wait days for a call.</p>
+        <p><b>What I built:</b> Customers answer a 2-question n8n form. Each answer gets its NPS group (promoter, passive, detractor), a keyword-based sentiment, the topics it mentions (delivery, price, support, quality, app) and a follow-up action, then is logged. Detractors and negative comments get 'Call within 24 hours'.</p>
+        <p><b>Test result:</b> In the test run a 10 with praise became a promoter with 'Ask for a public review', and a 3 about a late delivery and a rude agent was flagged as a detractor for a call within 24 hours. An 8 with a complaint about checkout was flagged for a call too, which shows why the comment is read and not just the score.</p>
+        <ul class="tools"><li>NPS grouping and keyword sentiment without an AI key</li><li>Topic tagging for reporting</li><li>Routing to a next action</li></ul>
+        <a class="mini-shot" href="images/b2-customer-feedback-triage.png" target="_blank" rel="noopener"><img src="images/b2-customer-feedback-triage.png" alt="Diagram of the Customer feedback triage n8n workflow with a sample run on test data" loading="lazy" width="1600" height="732"></a>
+      </article>
+      <article class="mini" id="invoice-generator-api">
+        <p class="platform">n8n &middot; API and documents &middot; Webhook API</p>
+        <h3>Invoice generator API</h3>
+        <p><b>Problem:</b> Small teams build invoices by hand in Word or Excel and the totals and VAT sometimes don't match.</p>
+        <p><b>What I built:</b> Another system POSTs an order as JSON. The flow validates it, adds 12% VAT, numbers the invoice, sets the due date from the payment terms, logs the totals to Google Sheets and returns a ready-to-print HTML invoice. An order with no client or no valid items gets a 400 with the reason.</p>
+        <p><b>Test result:</b> In the test run a 2-line order came to ₱32,200 plus ₱3,864 VAT, ₱36,064 total, due in 30 days, and an empty order was turned away with a 400.</p>
+        <ul class="tools"><li>Webhook API with a 200 or 400 reply</li><li>Input validation before anything is saved</li><li>Generating an HTML document from data</li></ul>
+        <a class="mini-shot" href="images/b2-invoice-generator-api.png" target="_blank" rel="noopener"><img src="images/b2-invoice-generator-api.png" alt="Diagram of the Invoice generator API n8n workflow with a sample run on test data" loading="lazy" width="1600" height="956"></a>
+      </article>
+      <article class="mini" id="contact-list-cleaner-api">
+        <p class="platform">n8n &middot; Data quality &middot; Webhook API</p>
+        <h3>Contact list cleaner API</h3>
+        <p><b>Problem:</b> Contact lists from forms and spreadsheets come in with messy names, mixed phone formats and duplicates.</p>
+        <p><b>What I built:</b> POST a contact list as JSON. Names are title-cased, emails lower-cased and checked, Philippine mobile numbers converted to +63 format, duplicates removed by email or phone, and bad rows returned with the reason. Each run's counts are logged to Google Sheets.</p>
+        <p><b>Test result:</b> In the test run 6 contacts came in: 2 clean contacts came out (both reformatted), 1 duplicate was removed, and 3 rows were returned with reasons (bad email, missing name, bad phone).</p>
+        <ul class="tools"><li>Data cleaning rules for PH phone numbers</li><li>Duplicate detection</li><li>A clean list and an error list in one JSON reply</li></ul>
+        <a class="mini-shot" href="images/b2-contact-list-cleaner-api.png" target="_blank" rel="noopener"><img src="images/b2-contact-list-cleaner-api.png" alt="Diagram of the Contact list cleaner API n8n workflow with a sample run on test data" loading="lazy" width="1600" height="916"></a>
+      </article>
+    </div>
+  </div>
+</section>
 
 <footer class="foot">
   <div class="wrap">
