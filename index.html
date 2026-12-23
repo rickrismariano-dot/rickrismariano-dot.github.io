@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rickris Mariano | Automation Portfolio</title>
-<meta name="description" content="Workflow automation portfolio of Rickris Mariano, Solution Specialist. Nine case studies built in n8n, Zapier and Make: AI voice agents, AI screening, document search, AI video, CRM and finance integrations.">
+<meta name="description" content="Workflow automation portfolio of Rickris Mariano, Solution Specialist. Twelve case studies built in n8n, Zapier and Make: AI voice agents, AI screening, document search, AI video, CRM and finance integrations.">
 <meta name="author" content="Rickris Mariano">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rickris Mariano | Automation Portfolio">
-<meta property="og:description" content="Nine workflow automation case studies built in n8n, Zapier and Make.">
+<meta property="og:description" content="Twelve workflow automation case studies built in n8n, Zapier and Make.">
 <meta property="og:image" content="images/receptionist.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f4c5c'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23fff' text-anchor='middle'%3ERM%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -33,10 +33,10 @@
     <div>
       <p class="eyebrow">Solution Specialist &middot; Automation and process improvement</p>
       <h1>I turn manual, repetitive work into automations that run on their own.</h1>
-      <p class="lead">I deliver automation projects end to end on my own: discovery, scoping, build, documentation and handover. At work I build with Power Automate, Power Apps, Power Query, SharePoint, Dataverse and Python. The nine case studies below were built in n8n, Zapier and Make during and after an AI automation course.</p>
+      <p class="lead">I deliver automation projects end to end on my own: discovery, scoping, build, documentation and handover. At work I build with Power Automate, Power Apps, Power Query, SharePoint, Dataverse and Python. The twelve case studies below were built in n8n, Zapier and Make, during and after an AI automation course.</p>
       <ul class="stats" aria-label="Portfolio at a glance">
-        <li><b>9</b><span>case studies</span></li>
-        <li><b>4</b><span>n8n workflows</span></li>
+        <li><b>12</b><span>case studies</span></li>
+        <li><b>7</b><span>n8n workflows</span></li>
         <li><b>3</b><span>Zapier zaps</span></li>
         <li><b>2</b><span>Make scenarios</span></li>
       </ul>
@@ -79,6 +79,9 @@
     <a href="#hr">Job application screening</a>
     <a href="#rag">Handbook chat assistant</a>
     <a href="#asmr">AI video auto-poster</a>
+    <a href="#jobs">Remote job matcher</a>
+    <a href="#helpdesk">IT helpdesk tickets</a>
+    <a href="#leads">Lead intake API</a>
     <a href="#crm">CRM lead follow-up</a>
     <a href="#webhook">Request triage</a>
     <a href="#content">Audio to posts</a>
@@ -214,6 +217,80 @@
   </div>
 </article>
 
+<article class="case" id="jobs">
+  <div class="wrap">
+    <div class="case-text wide">
+      <p class="platform">n8n</p>
+      <h2>Remote job matcher</h2>
+      <p class="origin">Own build, December 2026. Running on a daily schedule in my n8n Cloud workspace.</p>
+      <ul class="tools"><li>n8n</li><li>Remotive public API</li><li>HTTP Request</li><li>JavaScript</li><li>Google Sheets</li></ul>
+      <h3>Problem</h3>
+      <p>Checking job boards by hand every day is slow, and most listings don't fit the skills or the location rules anyway.</p>
+      <h3>How it works</h3>
+      <ol>
+        <li>A schedule trigger runs the workflow every morning at 9 AM.</li>
+        <li>It reads the jobs already saved in the Google Sheet, so nothing is added twice.</li>
+        <li>An HTTP request pulls the latest remote jobs from the Remotive public API, once a day, inside the limit their terms allow.</li>
+        <li>A JavaScript step keeps only recent jobs open to worldwide, Asia or Philippines candidates, and scores each one against a weighted list of my skills (n8n, Zapier, Make, Power Platform, SharePoint, IT support and more). A keyword in the job title counts double.</li>
+        <li>The best new matches are added to a "Job pipeline" sheet with the score, the matched keywords, the Remotive link and a status column to track applications.</li>
+      </ol>
+      <h3>Result</h3>
+      <p>A short, ranked list of fresh remote jobs lands in a sheet every morning with no manual searching. The first runs found three real matches.</p>
+      <h3>Next improvement</h3>
+      <p>Add an LLM step that reads each description and writes a one-line reason for the fit.</p>
+    </div>
+  </div>
+</article>
+
+<article class="case" id="helpdesk">
+  <div class="wrap">
+    <div class="case-text wide">
+      <p class="platform">n8n</p>
+      <h2>IT helpdesk ticket intake with SLA check</h2>
+      <p class="origin">Own build, December 2026. Live and tested in my n8n Cloud workspace.</p>
+      <ul class="tools"><li>n8n Forms</li><li>JavaScript</li><li>Google Sheets</li><li>Schedule trigger</li></ul>
+      <h3>Problem</h3>
+      <p>IT requests sent by chat or email get lost, nobody knows which ones are urgent, and late tickets are only noticed when a user complains.</p>
+      <h3>How it works</h3>
+      <ol>
+        <li>Staff fill in an n8n form: name, email, category, summary, details and whether their work is blocked.</li>
+        <li>A JavaScript step gives each request a ticket number and a priority. Blocked work, access and network issues are High with a 4-hour SLA; everything else is Normal with 24 hours. It works out the due time in Manila time.</li>
+        <li>The ticket is logged to a Google Sheet and the requester sees a confirmation with the expected response time.</li>
+        <li>A second flow runs every 3 hours, reads the open tickets and marks any that are past their due time as SLA breached, updating the same row by ticket number.</li>
+      </ol>
+      <h3>Result</h3>
+      <p>Every request becomes a numbered, prioritized ticket with a due time, and late tickets are flagged on their own. In testing, sample tickets and a live form submission were logged, and two overdue samples were flagged as breached.</p>
+      <h3>Next improvement</h3>
+      <p>Send a chat alert to the IT team when a High ticket comes in or breaches its SLA.</p>
+    </div>
+  </div>
+</article>
+
+<article class="case" id="leads">
+  <div class="wrap">
+    <div class="case-text wide">
+      <p class="platform">n8n</p>
+      <h2>Lead intake API with lead scoring</h2>
+      <p class="origin">Own build, December 2026. Live and tested in my n8n Cloud workspace.</p>
+      <ul class="tools"><li>n8n Webhook</li><li>JavaScript</li><li>IF</li><li>Google Sheets</li><li>Respond to Webhook</li></ul>
+      <h3>Problem</h3>
+      <p>Website leads arrive with missing or fake details, and sales spends time on cold leads while hot ones wait.</p>
+      <h3>How it works</h3>
+      <ol>
+        <li>A website form sends the lead as JSON in a POST request to an n8n webhook.</li>
+        <li>A JavaScript step checks that a name and a valid email were sent. Bad input gets an HTTP 400 reply with a clear error message.</li>
+        <li>Valid leads are scored: points for a business email domain, the stated budget, the timeline, a company name, a chosen service and a detailed message.</li>
+        <li>The score sets a grade (Hot, Warm or Cold) with a next action and a follow-up time: call within 1 hour, send case studies today, or add to the monthly newsletter.</li>
+        <li>The lead is saved to a Google Sheets CRM and the caller gets a JSON reply with the lead ID, grade, score and next action.</li>
+      </ol>
+      <h3>Result</h3>
+      <p>Every lead is checked, scored and logged the moment it arrives, so sales knows who to call first. Tested with Hot, Warm and Cold samples, a live request graded Hot, and a bad request that got the 400 reply.</p>
+      <h3>Next improvement</h3>
+      <p>Add an alert for Hot leads and an LLM step that summarizes the message.</p>
+    </div>
+  </div>
+</article>
+
 <article class="case" id="crm">
   <div class="wrap case-grid">
     <div class="case-text">
@@ -341,7 +418,7 @@
 <footer class="foot">
   <div class="wrap">
     <p><b>Rickris Mariano</b>, Solution Specialist. Metro Manila, Philippines. Open to remote work.</p>
-    <p class="muted">Screenshots are from my own n8n and Zapier workspaces. The two Make cases are written from exported blueprints.</p>
+    <p class="muted">Screenshots are from my own n8n and Zapier workspaces. The two Make cases are written from exported blueprints, and the three newest n8n builds are described from the live workflows.</p>
     <p class="muted"><a href="#about">Back to top</a></p>
   </div>
 </footer>
