@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rickris Mariano | Automation Portfolio</title>
-<meta name="description" content="Workflow automation portfolio of Rickris Mariano, Solution Specialist. 23 case studies built in n8n, Zapier and Make: AI voice agents, AI screening, document search, AI video, CRM and finance integrations.">
+<meta name="description" content="Automation portfolio of Rickris Mariano, Solution Specialist. 5 GitHub projects in Python, SQL and JavaScript and 23 case studies built in n8n, Zapier and Make: AI voice agents, AI screening, document search, AI video, CRM and finance integrations.">
 <meta name="author" content="Rickris Mariano">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rickris Mariano | Automation Portfolio">
-<meta property="og:description" content="23 workflow automation case studies built in n8n, Zapier and Make.">
+<meta property="og:description" content="5 GitHub projects in Python, SQL and JavaScript and 23 workflow automation case studies built in n8n, Zapier and Make.">
 <meta property="og:image" content="images/receptionist.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f4c5c'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23fff' text-anchor='middle'%3ERM%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -23,6 +23,7 @@
     <nav class="top-nav" aria-label="Sections">
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
       <a href="#work">Case studies</a>
       <a href="#more">More builds</a>
     </nav>
@@ -34,8 +35,9 @@
     <div>
       <p class="eyebrow">Solution Specialist &middot; Automation and process improvement</p>
       <h1>I turn manual, repetitive work into automations that run on their own.</h1>
-      <p class="lead">I deliver automation projects end to end on my own: discovery, scoping, build, documentation and handover. At work I build with Power Automate, Power Apps, Power Query, SharePoint, Dataverse and Python. The 23 case studies below were built in n8n, Zapier and Make, during and after an AI automation course.</p>
+      <p class="lead">I deliver automation projects end to end on my own: discovery, scoping, build, documentation and handover. At work I build with Power Automate, Power Apps, Power Query, SharePoint, Dataverse and Python. Below are 5 larger projects in Python, SQL and JavaScript with code and tests on GitHub, then 23 case studies built in n8n, Zapier and Make, during and after an AI automation course.</p>
       <ul class="stats" aria-label="Portfolio at a glance">
+        <li><b>5</b><span>GitHub projects</span></li>
         <li><b>23</b><span>case studies</span></li>
         <li><b>18</b><span>n8n workflows</span></li>
         <li><b>3</b><span>Zapier zaps</span></li>
@@ -70,6 +72,65 @@
         <h3>Data and scripting</h3>
         <p>Python, JavaScript in workflow code steps, SQL, Google Sheets and Airtable as lightweight databases</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="wrap">
+    <h2 class="section-title">Major projects on GitHub</h2>
+    <p class="lead small">Five larger builds in Python, SQL and JavaScript, each a public GitHub repository with a README, automated tests that run on every push (GitHub Actions) and an MIT license. They come from problems I worked on in security systems design, IT support, HR and finance. All sample data is made up. Click a screenshot to open it full size.</p>
+    <div class="proj-grid">
+      <article class="proj" id="cctv-calculator">
+        <a class="proj-shot" href="images/gh-cctv-storage-calculator.webp" target="_blank" rel="noopener"><img src="images/gh-cctv-storage-calculator.webp" alt="CCTV storage and bandwidth calculator showing camera groups, total bitrate, storage needed and the RAID5 disk count for a sample project" loading="lazy" width="1200" height="900"></a>
+        <p class="platform">JavaScript &middot; Web tool &middot; 13 tests</p>
+        <h3>CCTV storage and bandwidth calculator</h3>
+        <p><b>Problem:</b> Early CCTV quotes often size storage by rule of thumb. Too few disks and footage is overwritten before the retention period ends; too many and the quote loses. Uplinks and PoE budgets get checked late.</p>
+        <p><b>What I built:</b> A one-page calculator that takes camera groups (resolution, codec, fps, scene activity, recording hours, motion recording) and works out bitrate, GB per day, TB for the retention period, the smallest RAID disk count that fits, the uplink size and the PoE budget. It needs no server, so it works on a phone during a site survey.</p>
+        <p><b>Result:</b> A sample project of 38 cameras for 30 days comes to 86 Mbps and 28.8 TB, which fits on 5 x 8 TB in RAID5 on a 1 GbE uplink, with PoE at 288 W of a 740 W switch.</p>
+        <ul class="tools"><li>HTML, CSS, JavaScript</li><li>RAID and storage sizing</li><li>Network and PoE planning</li><li>Unit tests and CI</li></ul>
+        <p class="proj-links"><a href="https://rickrismariano-dot.github.io/cctv-storage-calculator/" target="_blank" rel="noopener">Try it live</a><a href="https://github.com/rickrismariano-dot/cctv-storage-calculator" target="_blank" rel="noopener">View the code on GitHub</a></p>
+      </article>
+      <article class="proj" id="access-audit">
+        <a class="proj-shot" href="images/gh-access-control-audit.webp" target="_blank" rel="noopener"><img src="images/gh-access-control-audit.webp" alt="Access control audit report with high, medium and low findings, findings by rule and badge entries by hour" loading="lazy" width="1200" height="741"></a>
+        <p class="platform">Python &middot; Security analytics &middot; 11 tests</p>
+        <h3>Access control audit</h3>
+        <p><b>Problem:</b> Access control systems log every badge swipe and alarm, but few teams read the logs until after an incident. Badges of people who left stay active, forced-door alarms get acknowledged without a look, and a cloned card can go unnoticed for months.</p>
+        <p><b>What I built:</b> A tool that reads a door event export, a cardholder list and a door list, and runs eight rules: terminated or unknown badges in use, forced doors, impossible travel between sites, after-hours entries to restricted zones, repeated denials, doors held open and dormant badges. Findings are ranked High, Medium and Low in a CSV and a one-page report.</p>
+        <p><b>Result:</b> Out of 7,889 events over 90 days it raised 15 findings, including two former employees whose badges still opened a warehouse gate and a likely cloned badge used at two sites 9 minutes apart.</p>
+        <ul class="tools"><li>Python</li><li>Log analysis and rule design</li><li>Access control operations</li><li>Tests and CI</li></ul>
+        <p class="proj-links"><a href="https://github.com/rickrismariano-dot/access-control-audit" target="_blank" rel="noopener">View the code on GitHub</a></p>
+      </article>
+      <article class="proj" id="it-asset-db">
+        <a class="proj-shot" href="images/gh-it-asset-helpdesk-db.webp" target="_blank" rel="noopener"><img src="images/gh-it-asset-helpdesk-db.webp" alt="IT operations report with SLA by ticket category, tickets per month, leavers still holding items, software seats and warranty dates" loading="lazy" width="1200" height="1069"></a>
+        <p class="platform">SQL and Python &middot; Database design &middot; 12 tests</p>
+        <h3>IT asset and help desk database</h3>
+        <p><b>Problem:</b> Small IT teams track devices, licenses and tickets in separate places, so nobody can quickly say who left but still has a laptop, which licenses go unused, or which ticket types miss SLA.</p>
+        <p><b>What I built:</b> A normalized SQLite database with 11 tables, keys, CHECK rules and triggers that stop bad data (one open assignment per asset, no assigning retired devices). Eight reporting views answer the weekly IT manager questions, and a Python script turns them into a one-page report.</p>
+        <p><b>Result:</b> On sample data for 120 employees and 2,000 tickets, network tickets hit SLA only 58.5% of the time against 85.1% overall, 4 leavers still hold devices or licenses, and PHP 38,800 goes to unused seats.</p>
+        <ul class="tools"><li>SQLite and SQL views</li><li>Data integrity rules</li><li>Asset and license management</li><li>Python, tests and CI</li></ul>
+        <p class="proj-links"><a href="https://github.com/rickrismariano-dot/it-asset-helpdesk-db" target="_blank" rel="noopener">View the code on GitHub</a></p>
+      </article>
+      <article class="proj" id="payroll-pipeline">
+        <a class="proj-shot" href="images/gh-timekeeping-payroll-pipeline.webp" target="_blank" rel="noopener"><img src="images/gh-timekeeping-payroll-pipeline.webp" alt="Timekeeping to payroll summary for one cutoff with gross pay per employee, exceptions for HR and day status counts" loading="lazy" width="1200" height="844"></a>
+        <p class="platform">Python &middot; Data pipeline &middot; 13 tests</p>
+        <h3>Timekeeping to payroll pipeline</h3>
+        <p><b>Problem:</b> Biometric readers export raw punches with double taps, missing punch-outs and night shifts that cross midnight. HR then matches ins and outs by hand and computes overtime and premiums in a spreadsheet, where one wrong formula changes someone's pay.</p>
+        <p><b>What I built:</b> A pipeline that cleans and pairs punches to each schedule, computes regular hours, late and undertime, approved overtime, night differential and rest day and holiday premiums, then writes a payroll-ready Excel workbook and an exceptions list for HR to clear first. Pay rules are settings in one file.</p>
+        <p><b>Result:</b> 483 punches for 25 employees became PHP 213,987.60 of gross pay in under a second, with 39 exceptions (unapproved overtime, absences, missing punches) surfaced for review.</p>
+        <ul class="tools"><li>Python and openpyxl</li><li>ETL and data cleaning</li><li>Philippine payroll rules</li><li>Edge-case tests and CI</li></ul>
+        <p class="proj-links"><a href="https://github.com/rickrismariano-dot/timekeeping-payroll-pipeline" target="_blank" rel="noopener">View the code on GitHub</a></p>
+      </article>
+      <article class="proj" id="invoice-extraction">
+        <a class="proj-shot" href="images/gh-invoice-extractor.webp" target="_blank" rel="noopener"><img src="images/gh-invoice-extractor.webp" alt="Invoice extraction report with invoices held for review and their reasons, and invoices ready to post" loading="lazy" width="1200" height="638"></a>
+        <p class="platform">Python &middot; Document automation &middot; 24 tests</p>
+        <h3>Invoice extraction and validation</h3>
+        <p><b>Problem:</b> Accounts payable teams retype supplier invoices from PDFs, then check the math and the PO by eye. Every supplier uses a different layout, and errors like wrong VAT, a bill over the PO or a resent duplicate slip through and get paid.</p>
+        <p><b>What I built:</b> A tool that reads invoice PDFs in several layouts, captures the header and line items, then runs nine checks, including line math, 12% VAT, totals, PO match and approved amount, due date and duplicates. Output is an Excel workbook with a Needs review sheet and a one-page report. A corrupt file is logged without stopping the batch.</p>
+        <p><b>Result:</b> 31 invoices from 4 layouts were read with all 248 header fields and 95 line items captured. 26 (PHP 2.4M) were ready to post, and the 5 with planted problems were held, each with a one-line reason.</p>
+        <ul class="tools"><li>Python and PyMuPDF</li><li>Layout-tolerant parsing</li><li>PO and VAT checks</li><li>Excel output, tests and CI</li></ul>
+        <p class="proj-links"><a href="https://github.com/rickrismariano-dot/invoice-extractor" target="_blank" rel="noopener">View the code on GitHub</a></p>
+      </article>
     </div>
   </div>
 </section>
@@ -537,7 +598,7 @@
 <footer class="foot">
   <div class="wrap">
     <p><b>Rickris Mariano</b>, Solution Specialist. Metro Manila, Philippines. Open to remote work.</p>
-    <p class="muted">Screenshots are from my own n8n and Zapier workspaces. The two Make cases are written from exported blueprints.</p>
+    <p class="muted">Screenshots are from my own n8n and Zapier workspaces. The two Make cases are written from exported blueprints. The GitHub project screenshots are reports the projects generate from made-up sample data.</p>
     <p class="muted"><a href="#about">Back to top</a></p>
   </div>
 </footer>
