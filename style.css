@@ -107,3 +107,24 @@ li{margin:5px 0}
 .proj-links{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:auto !important; padding-top:6px; font-weight:600}
 @media (max-width:480px){.proj-grid{grid-template-columns:minmax(0,1fr)}}
 .proj-shot.dark{background:#1a1a1c; border-color:#2a2a2a}
+
+/* v2 */
+.cta{display:flex; flex-wrap:wrap; gap:10px}
+.btn.ghost{background:transparent; color:var(--accent); border:1.5px solid var(--accent)}
+@media (prefers-color-scheme: dark){.btn.ghost{color:var(--accent)}}
+.steps{list-style:none; counter-reset:s; padding:0; margin:28px 0 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px}
+.steps li{counter-increment:s; margin:0; padding:12px 14px 12px 46px; position:relative; border-left:3px solid var(--accent); background:var(--bg); border-radius:0 10px 10px 0}
+.steps li::before{content:counter(s); position:absolute; left:14px; top:12px; font-weight:700; color:var(--accent)}
+.steps b{display:block; font-size:15.5px}
+.steps span{color:var(--mute); font-size:14.5px}
+.origin{font-style:normal}
+.badge{display:inline-block; font-style:normal; font-size:12px; font-weight:600; color:var(--accent); background:var(--accent-soft); border-radius:6px; padding:1px 8px; margin-right:6px; vertical-align:1px}
+@media (max-width:860px){
+  .top-row{height:auto; flex-wrap:wrap; padding-top:10px; padding-bottom:8px; gap:6px}
+  .top-nav{display:flex; overflow-x:auto; width:100%; gap:18px; font-size:14px; padding-bottom:4px; white-space:nowrap}
+  .top-nav a{flex:none}
+  .case-nav{position:static}
+  html{scroll-padding-top:100px}
+}
+@media (max-width:480px){.stats{gap:18px}.stats b{font-size:24px}}
+.contact{margin:16px 0 0; color:var(--mute); font-size:15px}
