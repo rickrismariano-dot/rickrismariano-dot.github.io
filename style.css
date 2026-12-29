@@ -106,3 +106,4 @@ li{margin:5px 0}
 .proj-shot{display:block; border-radius:8px; overflow:hidden; border:1px solid var(--line); background:#f4f6f9; margin-bottom:6px}
 .proj-links{display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:auto !important; padding-top:6px; font-weight:600}
 @media (max-width:480px){.proj-grid{grid-template-columns:minmax(0,1fr)}}
+.proj-shot.dark{background:#1a1a1c; border-color:#2a2a2a}

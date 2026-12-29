@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rickris Mariano | Automation Portfolio</title>
-<meta name="description" content="Automation portfolio of Rickris Mariano, Solution Specialist. 5 GitHub projects in Python, SQL and JavaScript and 23 case studies built in n8n, Zapier and Make: AI voice agents, AI screening, document search, AI video, CRM and finance integrations.">
+<meta name="description" content="Automation portfolio of Rickris Mariano, Solution Specialist. 2 Power Platform builds in Power Query and Office Scripts, 5 GitHub projects in Python, SQL and JavaScript and 23 case studies built in n8n, Zapier and Make: AI voice agents, AI screening, document search, AI video, CRM and finance integrations.">
 <meta name="author" content="Rickris Mariano">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rickris Mariano | Automation Portfolio">
-<meta property="og:description" content="5 GitHub projects in Python, SQL and JavaScript and 23 workflow automation case studies built in n8n, Zapier and Make.">
+<meta property="og:description" content="2 Power Platform builds, 5 GitHub projects in Python, SQL and JavaScript and 23 workflow automation case studies built in n8n, Zapier and Make.">
 <meta property="og:image" content="images/receptionist.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f4c5c'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23fff' text-anchor='middle'%3ERM%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -23,6 +23,7 @@
     <nav class="top-nav" aria-label="Sections">
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
+      <a href="#power-platform">Power Platform</a>
       <a href="#projects">Projects</a>
       <a href="#work">Case studies</a>
       <a href="#more">More builds</a>
@@ -35,8 +36,9 @@
     <div>
       <p class="eyebrow">Solution Specialist &middot; Automation and process improvement</p>
       <h1>I turn manual, repetitive work into automations that run on their own.</h1>
-      <p class="lead">I deliver automation projects end to end on my own: discovery, scoping, build, documentation and handover. At work I build with Power Automate, Power Apps, Power Query, SharePoint, Dataverse and Python. Below are 5 larger projects in Python, SQL and JavaScript with code and tests on GitHub, then 23 case studies built in n8n, Zapier and Make, during and after an AI automation course.</p>
+      <p class="lead">I deliver automation projects end to end on my own: discovery, scoping, build, documentation and handover. At work I build with Power Automate, Power Apps, Power Query, SharePoint, Dataverse and Python. Below are 2 Power Platform builds from my job, 5 larger projects in Python, SQL and JavaScript with code and tests on GitHub, and 23 case studies built in n8n, Zapier and Make, during and after an AI automation course.</p>
       <ul class="stats" aria-label="Portfolio at a glance">
+        <li><b>2</b><span>Power Platform builds</span></li>
         <li><b>5</b><span>GitHub projects</span></li>
         <li><b>23</b><span>case studies</span></li>
         <li><b>18</b><span>n8n workflows</span></li>
@@ -72,6 +74,34 @@
         <h3>Data and scripting</h3>
         <p>Python, JavaScript in workflow code steps, SQL, Google Sheets and Airtable as lightweight databases</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="power-platform">
+  <div class="wrap">
+    <h2 class="section-title">Power Platform work</h2>
+    <p class="lead small">Two builds from my current job, where I am the only technical resource. The real workbooks and data stay with the company, so the diagrams show the design with made-up sample rows. Click a diagram to open it full size.</p>
+    <div class="proj-grid">
+      <article class="proj" id="pq-payroll">
+        <a class="proj-shot dark" href="images/pp-timekeeping-payroll.png" target="_blank" rel="noopener"><img src="images/pp-timekeeping-payroll.png" alt="Diagram of the Power Query timekeeping pipeline: schedule and punch exports, overnight shift split, IN and OUT expansion, four-rule ID match, payroll-ready table and unmatched rows, with sample output rows" loading="lazy" width="1600" height="880"></a>
+        <p class="platform">Power Query (M) &middot; Excel &middot; Built at work</p>
+        <h3>Timekeeping to payroll prep for about 117 employees</h3>
+        <p><b>Problem:</b> Getting attendance ready for payroll was manual work. Punches from biometric readers had to be lined up with shift schedules from another system, night shifts cross midnight, and the same person can carry a different ID in each system.</p>
+        <p><b>What I built:</b> As the only developer, a Power Query pipeline in Excel that joins the schedule export and the punch export, splits overnight shifts by date, expands IN and OUT punches into their own rows, and matches each record to an employee with four matching rules tried in order. Everything stays inside Microsoft Office with no outside scripts, which was a requirement.</p>
+        <p><b>Result:</b> In validation it matched 2,045 of 2,066 records (99%), and the other 21 were flagged for review.</p>
+        <ul class="tools"><li>Power Query (M)</li><li>Excel</li><li>Multi-source joins and ID matching</li><li>Data validation</li></ul>
+        <p class="proj-links"><a href="#payroll-pipeline">See the Python version with tests</a></p>
+      </article>
+      <article class="proj" id="pq-leave">
+        <a class="proj-shot dark" href="images/pp-leave-tracker.png" target="_blank" rel="noopener"><img src="images/pp-leave-tracker.png" alt="Diagram of the leave tracker workbook: yearly leave records appended by Power Query into one AllLeaveData table, an entry form with Office Script buttons, and balances by employee and year, with sample balance rows" loading="lazy" width="1600" height="840"></a>
+        <p class="platform">Power Query (M) and Office Scripts &middot; Excel &middot; Built at work</p>
+        <h3>Multi-year leave tracker with an in-sheet entry form</h3>
+        <p><b>Problem:</b> Leave records for 2024 to 2026 were kept on one tab per employee, and totals that crossed years came out wrong because of mixed date formats, join keys that did not match between years, a column name collision and rounding errors.</p>
+        <p><b>What I built:</b> I traced and fixed each fault, then used Power Query to consolidate every year into one AllLeaveData table, with null guards on date columns and one rule for other earned leave across all years. For new entries I chose an Excel form on the sheet over Power Apps, so no connections are needed: Submit Leave Entry and Reset Form buttons run Office Scripts and work in Excel for the web.</p>
+        <p><b>Result:</b> All three years sit in one table, and balances by employee and year come from a single refresh. Next is the handover to HR with a short video guide.</p>
+        <ul class="tools"><li>Power Query (M)</li><li>Office Scripts</li><li>Excel for the web</li><li>Debugging and data cleanup</li></ul>
+      </article>
     </div>
   </div>
 </section>
@@ -598,7 +628,7 @@
 <footer class="foot">
   <div class="wrap">
     <p><b>Rickris Mariano</b>, Solution Specialist. Metro Manila, Philippines. Open to remote work.</p>
-    <p class="muted">Screenshots are from my own n8n and Zapier workspaces. The two Make cases are written from exported blueprints. The GitHub project screenshots are reports the projects generate from made-up sample data.</p>
+    <p class="muted">Screenshots are from my own n8n and Zapier workspaces. The two Make cases are written from exported blueprints. The Power Platform diagrams are drawn from my own work with made-up sample rows. The GitHub project screenshots are reports the projects generate from made-up sample data.</p>
     <p class="muted"><a href="#about">Back to top</a></p>
   </div>
 </footer>
